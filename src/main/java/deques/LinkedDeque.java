@@ -33,15 +33,17 @@ public class LinkedDeque<E> implements Deque<E> {
     @Override
     public void addFirst(E element) {
         size += 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> newNode = new Node<>(element, front, front.next);
+        front.next.prev = newNode;
+        front.next = newNode;
     }
 
     @Override
     public void addLast(E element) {
         size += 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> newNode = new Node<>(element, back.prev, back);
+        back.prev.next = newNode;
+        back.prev = newNode;
     }
 
     @Override
@@ -50,8 +52,10 @@ public class LinkedDeque<E> implements Deque<E> {
             return null;
         }
         size -= 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> dup = front.next;
+        front.next = dup.next;
+        front.next.prev = front;
+        return dup.value;
     }
 
     @Override
@@ -60,8 +64,10 @@ public class LinkedDeque<E> implements Deque<E> {
             return null;
         }
         size -= 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> dup = back.prev;
+        back.prev = dup.prev;
+        back.prev.next = back;
+        return dup.value;
     }
 
     @Override
