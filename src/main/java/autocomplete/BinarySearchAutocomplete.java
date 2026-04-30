@@ -45,7 +45,7 @@ public class BinarySearchAutocomplete implements Autocomplete {
         }
         int index = Collections.binarySearch(elements, prefix, CharSequence::compare);
         if(index < 0) {
-            index = - (index - 1);
+            index = - (index + 1);
         }
 
         for(int i = index; i < elements.size(); i++) {
