@@ -8,10 +8,8 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
-
-import minpq.DoubleMapMinPQ;
 import minpq.MinPQ;
-
+import minpq.DoubleMapMinPQ;
 /**
  * Display the most commonly-reported WCAG recommendations.
  */
