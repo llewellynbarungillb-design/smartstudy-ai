@@ -1,9 +1,15 @@
 package graphs.shortestpaths;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import graphs.Edge;
 import graphs.Graph;
-
-import java.util.*;
 
 /**
  * Topological sorting implementation of the {@link ShortestPathSolver} interface for <b>directed acyclic graphs</b>.
@@ -24,8 +30,25 @@ public class ToposortDAGSolver<V> implements ShortestPathSolver<V> {
     public ToposortDAGSolver(Graph<V> graph, V start) {
         edgeTo = new HashMap<>();
         distTo = new HashMap<>();
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        edgeTo.put(start, null);
+        distTo.put(start, 0.0);
+
+        List<V> postOrder = new ArrayList<>();
+        Set<V> visited = new HashSet<>();
+        dfsPostOrder(graph, start, visited, postOrder);
+        Collections.reverse(postOrder);
+
+        for (V from : postOrder) {
+            for (Edge<V> e : graph.neighbors(from)) {
+                V to = e.to;
+                double oldDist = distTo.getOrDefault(to, Double.POSITIVE_INFINITY);
+                double newDist = distTo.getOrDefault(from, Double.POSITIVE_INFINITY) + e.weight;
+                if (newDist < oldDist) {
+                    edgeTo.put(to, e);
+                    distTo.put(to, newDist);
+                }
+            }
+        }
     }
 
     /**
@@ -37,8 +60,13 @@ public class ToposortDAGSolver<V> implements ShortestPathSolver<V> {
      * @param result  the destination for adding nodes.
      */
     private void dfsPostOrder(Graph<V> graph, V start, Set<V> visited, List<V> result) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        visited.add(start);
+        for (Edge<V> e : graph.neighbors(start)) {
+            if (!visited.contains(e.to)) {
+                dfsPostOrder(graph, e.to, visited, result);
+            }
+        }
+        result.add(start);
     }
 
     @Override

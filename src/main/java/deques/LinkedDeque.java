@@ -36,6 +36,7 @@ public class LinkedDeque<E> implements Deque<E> {
         Node<E> newNode = new Node<>(element, front, front.next);
         front.next.prev = newNode;
         front.next = newNode;
+
     }
 
     @Override
@@ -44,6 +45,7 @@ public class LinkedDeque<E> implements Deque<E> {
         Node<E> newNode = new Node<>(element, back.prev, back);
         back.prev.next = newNode;
         back.prev = newNode;
+
     }
 
     @Override
@@ -56,6 +58,7 @@ public class LinkedDeque<E> implements Deque<E> {
         front.next = dup.next;
         front.next.prev = front;
         return dup.value;
+
     }
 
     @Override
@@ -68,6 +71,7 @@ public class LinkedDeque<E> implements Deque<E> {
         back.prev = dup.prev;
         back.prev.next = back;
         return dup.value;
+
     }
 
     @Override

@@ -1,13 +1,13 @@
 package seamfinding;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import graphs.Edge;
 import graphs.Graph;
 import graphs.shortestpaths.ShortestPathSolver;
 import seamfinding.energy.EnergyFunction;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 
 /**
  * Generative adjacency list graph single-source {@link ShortestPathSolver} implementation of the {@link SeamFinder}
@@ -69,8 +69,12 @@ public class GenerativeSeamFinder implements SeamFinder {
         private final Node source = new Node() {
             @Override
             public List<Edge<Node>> neighbors(Picture picture, EnergyFunction f) {
-                // TODO: Replace with your code
-                throw new UnsupportedOperationException("Not implemented yet");
+                List<Edge<Node>> result = new ArrayList<>(picture.height());
+                for (int j = 0; j < picture.height(); j += 1) {
+                    Pixel to = new Pixel(0, j);
+                    result.add(new Edge<>(this, to, f.apply(picture, 0, j)));
+                }
+                return result;
             }
         };
         /**
@@ -79,8 +83,7 @@ public class GenerativeSeamFinder implements SeamFinder {
         private final Node sink = new Node() {
             @Override
             public List<Edge<Node>> neighbors(Picture picture, EnergyFunction f) {
-                // TODO: Replace with your code
-                throw new UnsupportedOperationException("Not implemented yet");
+                return List.of();
             }
         };
 
@@ -126,8 +129,18 @@ public class GenerativeSeamFinder implements SeamFinder {
 
             @Override
             public List<Edge<Node>> neighbors(Picture picture, EnergyFunction f) {
-                // TODO: Replace with your code
-                throw new UnsupportedOperationException("Not implemented yet");
+                List<Edge<Node>> result = new ArrayList<>(3);
+                if (x == picture.width() - 1) {
+                    result.add(new Edge<>(this, sink, 0));
+                } else {
+                    for (int z = y - 1; z <= y + 1; z += 1) {
+                        if (0 <= z && z < picture.height()) {
+                            Pixel to = new Pixel(x + 1, z);
+                            result.add(new Edge<>(this, to, f.apply(picture, x + 1, z)));
+                        }
+                    }
+                }
+                return result;
             }
 
             @Override

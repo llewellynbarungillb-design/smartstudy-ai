@@ -10,7 +10,8 @@ import java.util.ArrayList;
 public class ArrayListDeque<E> implements Deque<E> {
     /**
      * The underlying list of elements stored in this deque.
-     */
+    """_summary_
+    """     */
     private final ArrayList<E> list;
 
     /**

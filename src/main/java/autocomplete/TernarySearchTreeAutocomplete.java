@@ -36,6 +36,7 @@ public class TernarySearchTreeAutocomplete implements Autocomplete {
             overallRoot = put(overallRoot, term, 0);
         }
     }
+    
 
     @Override
     public List<CharSequence> allMatches(CharSequence prefix) {
