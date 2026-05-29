@@ -33,8 +33,12 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
      * @param elementsAndPriorities each element and its corresponding priority.
      */
     public OptimizedHeapMinPQ(Map<E, Double> elementsAndPriorities) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        elements = new ArrayList<>();
+        elementsToIndex = new HashMap<>();
+        elements.add(null);
+        for (Map.Entry<E, Double> entry : elementsAndPriorities.entrySet()) {
+            add(entry.getKey(), entry.getValue());
+        }
     }
 
     @Override
@@ -42,20 +46,23 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (contains(element)) {
             throw new IllegalArgumentException("Already contains " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        elements.add(new PriorityNode<>(element, priority));
+        int index = elements.size() - 1;
+        elementsToIndex.put(element, index);
+        swim(index);
     }
 
     @Override
     public boolean contains(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elementsToIndex.containsKey(element);
     }
 
     @Override
     public double getPriority(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (!contains(element)) {
+            throw new NoSuchElementException("PQ does not contain " + element);
+        }
+        return elements.get(elementsToIndex.get(element)).getPriority();
     }
 
     @Override
@@ -63,8 +70,7 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.get(1).getElement();
     }
 
     @Override
@@ -72,8 +78,14 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        E min = elements.get(1).getElement();
+        swap(1, size());
+        elements.remove(size());
+        elementsToIndex.remove(min);
+        if (!isEmpty()) {
+            sink(1);
+        }
+        return min;
     }
 
     @Override
@@ -81,18 +93,54 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (!contains(element)) {
             throw new NoSuchElementException("PQ does not contain " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        int index = elementsToIndex.get(element);
+        elements.get(index).setPriority(priority);
+        swim(index);
+        sink(elementsToIndex.get(element));
     }
 
     @Override
     public int size() {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elementsToIndex.size();
     }
 
     @Override
     public String toString() {
         return elements + ", " + elementsToIndex;
+    }
+
+    private void swim(int index) {
+        while (index > 1) {
+            int parent = index / 2;
+            if (elements.get(index).getPriority() < elements.get(parent).getPriority()) {
+                swap(index, parent);
+                index = parent;
+            } else {
+                break;
+            }
+        }
+    }
+    
+    private void sink(int index) {
+        while (2 * index <= size()) {
+            int child = 2 * index;
+            if (child < size() && 
+                elements.get(child + 1).getPriority() < elements.get(child).getPriority()) {
+                child++;
+            }
+            if (elements.get(index).getPriority() <= elements.get(child).getPriority()) {
+                break;
+            }
+            swap(index, child);
+            index = child;
+        }
+    }
+    
+    private void swap(int i, int j) {
+        PriorityNode<E> temp = elements.get(i);
+        elements.set(i, elements.get(j));
+        elements.set(j, temp);
+        elementsToIndex.put(elements.get(i).getElement(), i);
+        elementsToIndex.put(elements.get(j).getElement(), j);
     }
 }

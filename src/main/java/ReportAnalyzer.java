@@ -8,7 +8,8 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.regex.MatchResult;
 import java.util.regex.Pattern;
-
+import minpq.MinPQ;
+import minpq.DoubleMapMinPQ;
 /**
  * Display the most commonly-reported WCAG recommendations.
  */
@@ -37,7 +38,19 @@ public class ReportAnalyzer {
                 .map(MatchResult::group)
                 .toList();
 
-        // TODO: Display the most commonly-reported WCAG recommendations using MinPQ
-        throw new UnsupportedOperationException();
+        MinPQ<String> pq = new DoubleMapMinPQ<>();
+        for (String tag : wcagTags) {
+            if (!pq.contains(tag)) {
+                pq.add(tag, -1);
+            } else {
+                pq.changePriority(tag, pq.getPriority(tag) - 1);
+            }
+        }
+
+        List<String> topTags = pq.removeMin(3);
+        for (String tag : topTags) {
+            System.out.println(wcagDefinitions.get(tag));
+        }
+
     }
 }
