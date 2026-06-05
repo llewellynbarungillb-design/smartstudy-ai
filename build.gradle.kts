@@ -3,6 +3,7 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 plugins {
     id("com.gradleup.shadow") version "9.4.1"
     java
+    jacoco
 }
 
 java {
@@ -33,6 +34,15 @@ tasks.test {
         events("passed", "skipped", "failed")
         showStandardStreams = true
         showExceptions = true
+    }
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
     }
 }
 
