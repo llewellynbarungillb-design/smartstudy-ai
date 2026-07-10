@@ -19,7 +19,7 @@ dependencies {
     implementation("commons-codec:commons-codec:1.21.0")
     implementation("io.javalin:javalin:7.1.0")
     implementation("org.locationtech.spatial4j:spatial4j:0.8")
-    implementation("org.slf4j:slf4j-simple:2.0.17")
+    implementation("org.slf4j:slf4j-simple:2.0.18")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.14.3")
     testImplementation("net.jqwik:jqwik:1.9.3")
